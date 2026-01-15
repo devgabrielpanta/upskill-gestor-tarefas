@@ -1,0 +1,26 @@
+.feedbackContainer {
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  position: fixed;
+  bottom: 0px;
+  left: 0px;
+}
+
+.feedbackVisible {
+  display: flex;
+  color: white;
+  padding: 10px;
+}
+
+.feedbackHidden {
+  display: none;
+}
+
+.feedbackSuccess {
+  background-color: green;
+}
+
+.feedbackError {
+  background-color: red;
+}

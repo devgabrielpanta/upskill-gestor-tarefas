@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestão Financeira</title>
+    <!--Tailwind CSS + DaisyUI-->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="src/styles/globals.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="navbar relative">
+      <h1 class="navbar-start text-xl font-bold">Gestão Financeira</h1>
+
+      <div class="navbar-end flex flex-row justify-end items-center gap-4">
+        <button id="btnAddStakeholder" class="btn btn-info">
+          Adicionar cliente/fornecedor
+        </button>
+
+        <button id="btnAddTransaction" class="btn btn-primary">
+          Adicionar Transação
+        </button>
+      </div>
+    </header>
+
+    <!-- Display Stakeholders List -->
+    <section class="flex flex-col w-full p-4">
+      <h2 class="text-lg font-bold">Clientes/Fornecedores</h2>
+      <div
+        id="stakeholderContainer"
+        class="flex flex-row justify-center items-center gap-4 w-full overflow-x-auto"
+      ></div>
+    </section>
+
+    <!-- Display Transactions List -->
+    <section class="flex flex-col w-full p-4">
+      <h2 class="text-lg font-bold">Transações</h2>
+      <table id="taskTable" class="table table-zebra">
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Parte Interessada</th>
+            <th>Descrição</th>
+            <th>Entradas</th>
+            <th>Saídas</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Transactions Modal -->
+    <dialog id="transactionsModal" class="modal w-screen">
+      <div class="modal-box">
+        <div class="flex justify-between items-end">
+          <h3 class="text-lg font-bold">Transações</h3>
+          <button class="close-modal btn">Fechar</button>
+        </div>
+
+        <form
+          id="transactionsForm"
+          class="grid grid-cols-2 gap-4 items-end bg-base-200 border-base-300 rounded-box border p-4 mt-10"
+        >
+          <app-transaction-form></app-transaction-form>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog id="stakeholderModal" class="modal w-screen" open>
+      <div class="modal-box">
+        <div class="flex justify-between items-end">
+          <h3 class="text-lg font-bold">Cliente/Fornecedor</h3>
+          <button class="close-modal btn">Fechar</button>
+        </div>
+
+        <form
+          id="stakeholderForm"
+          class="flex flex-col gap-4 items-center justify-center bg-base-200 border-base-300 rounded-box border p-4 mt-10"
+        >
+          <app-stakeholder-form></app-stakeholder-form>
+        </form>
+      </div>
+    </dialog>
+    <script type="module" src="./dist/main.js"></script>
+  </body>
+</html>

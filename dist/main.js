@@ -1,0 +1,78 @@
+import { TransactionList, } from "./schemas/transactionSchema.js";
+import { AppTransactionForm } from "./components/transactionForm.js";
+import { AppStakeholderForm } from "./components/stakeholderForm.js";
+import { StakeholderList, } from "./schemas/stakeholderSchema.js";
+// ##############################################################
+//                  Shared Selectors and Instances
+// ##############################################################
+// Modal for adding transactions shared across the app
+export const transactionsModal = document.getElementById("transactionsModal");
+export const transactionList = new TransactionList();
+export const stakeholderModal = document.getElementById("stakeholderModal");
+export const stakeholderList = new StakeholderList();
+// ##############################################################
+//                         Custom Elements
+// ##############################################################
+customElements.define("app-transaction-form", AppTransactionForm);
+customElements.define("app-stakeholder-form", AppStakeholderForm);
+// ##############################################################
+//                       App Behaviour
+// ##############################################################
+// ########################################
+//    Open Transaction Modal From Button
+// ########################################
+// Button to open the transaction modal
+const btnAddTransaction = document.getElementById("btnAddTransaction");
+if (btnAddTransaction) {
+    btnAddTransaction.addEventListener("click", () => {
+        if (transactionsModal) {
+            transactionsModal.showModal();
+        }
+    });
+}
+// ########################################
+//    Open Stakeholder Modal From Button
+// ########################################
+const btnAddStakeholder = document.getElementById("btnAddStakeholder");
+if (btnAddStakeholder) {
+    btnAddStakeholder.addEventListener("click", () => {
+        if (stakeholderModal) {
+            stakeholderModal.showModal();
+        }
+    });
+}
+// ##############################################################
+//                       Data Mockup
+// ##############################################################
+const stakeholder1 = {
+    id: new Date().getTime().toString(),
+    name: "Client A",
+    role: "customer",
+    iconUrl: "src/assets/icons/user-icon.svg",
+};
+const stakeholder2 = {
+    id: new Date().getTime().toString(),
+    name: "Stationery Store",
+    role: "supplier",
+    iconUrl: "src/assets/icons/user-icon.svg",
+};
+stakeholderList.addStakeholder(stakeholder1);
+stakeholderList.addStakeholder(stakeholder2);
+const transaction1 = {
+    id: new Date().getTime().toString(),
+    date: new Date("2024-01-15"),
+    amount: 500,
+    description: "Freelance Project",
+    type: "income",
+    stakeholder: stakeholder1,
+};
+const transaction2 = {
+    id: new Date().getTime().toString(),
+    date: new Date("2024-01-20"),
+    amount: 150,
+    description: "Office Supplies",
+    type: "expense",
+    stakeholder: stakeholder2,
+};
+transactionList.addTransaction(transaction1);
+transactionList.addTransaction(transaction2);
