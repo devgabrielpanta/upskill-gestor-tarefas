@@ -2,6 +2,7 @@ import { Transaction } from "../schemas/transactionSchema.js";
 import {
   transactionList,
   transactionsModal,
+  deleteTransactionsModal,
   stakeholderList,
 } from "../main.js";
 import { StakeholderType } from "../schemas/stakeholderSchema.js";
@@ -25,6 +26,15 @@ export class AppTransactionForm extends HTMLElement {
   inputDate?: HTMLInputElement;
   inputDescription?: HTMLInputElement;
   selectStakeholder?: HTMLSelectElement;
+
+  // Delete Modal elements
+  deleteModal: HTMLDialogElement = deleteTransactionsModal;
+  btnConfirmDelete: HTMLButtonElement = this.deleteModal.querySelector(
+    "#confirmDeleteTransaction",
+  ) as HTMLButtonElement;
+  btnCancelDelete: HTMLButtonElement = this.deleteModal.querySelector(
+    "#cancelDeleteTransaction",
+  ) as HTMLButtonElement;
 
   connectedCallback() {
     this.btnCloseModal.addEventListener("click", () => {
@@ -109,7 +119,19 @@ export class AppTransactionForm extends HTMLElement {
     document.addEventListener("deleteTransaction", (event: Event) => {
       this.action = "delete";
       this.modal.showModal();
-      // ask delete confirmation
+      this.deleteModal.showModal();
+    });
+
+    // Delete Modal Listeners
+    this.btnConfirmDelete.addEventListener("click", () => {
+      if (this.transaction) {
+        transactionList.deleteTransaction(this.transaction);
+      }
+      this.resetAndClose();
+    });
+
+    this.btnCancelDelete.addEventListener("click", () => {
+      this.resetAndClose();
     });
   }
 
@@ -139,6 +161,7 @@ export class AppTransactionForm extends HTMLElement {
 
   resetAndClose() {
     this.modal.close();
+    this.deleteModal.close();
     this.form.reset();
     this.action = "create";
     this.transaction = null;

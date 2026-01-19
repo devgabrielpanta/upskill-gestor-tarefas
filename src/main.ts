@@ -14,6 +14,12 @@ import {
 export const transactionsModal = document.getElementById(
   "transactionsModal",
 ) as HTMLDialogElement;
+// Modal for deleting transactions shared across the app
+export const deleteTransactionsModal = document.getElementById(
+  "deleteTransactionsModal",
+) as HTMLDialogElement;
+
+// Transaction list instance shared across the app
 export const transactionList = new TransactionList();
 
 export const stakeholderModal = document.getElementById(

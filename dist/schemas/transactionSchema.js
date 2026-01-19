@@ -11,6 +11,10 @@ export class TransactionList {
     appendTransaction(transaction) {
         this.table.tBodies[0].appendChild(transaction.transactionRow);
     }
+    deleteTransaction(transaction) {
+        this.transactions = this.transactions.filter((t) => t.id !== transaction.id);
+        this.table.tBodies[0].removeChild(transaction.transactionRow);
+    }
 }
 export class Transaction {
     constructor(date, amount, description, type, stakeholder) {

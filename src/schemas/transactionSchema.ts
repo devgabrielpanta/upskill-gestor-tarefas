@@ -31,6 +31,13 @@ export class TransactionList {
   appendTransaction(transaction: Transaction): void {
     this.table.tBodies[0].appendChild(transaction.transactionRow);
   }
+
+  deleteTransaction(transaction: Transaction): void {
+    this.transactions = this.transactions.filter(
+      (t) => t.id !== transaction.id,
+    );
+    this.table.tBodies[0].removeChild(transaction.transactionRow);
+  }
 }
 
 export class Transaction implements TransactionType {

@@ -71,6 +71,21 @@
       </div>
     </dialog>
 
+    <!-- Delete Transactions Confirmation -->
+    <dialog id="deleteTransactionsModal" class="modal w-screen">
+      <div class="modal-box flex flex-col justify-center items-center py-10 gap-4">
+        <h3 class="text-lg font-bold mb-6">Excluir Transação</h3>
+        <p>Tem certeza que deseja excluir esta transação?</p>
+        <div class="flex gap-4">
+          <button id="confirmDeleteTransaction" class="btn btn-error">
+            Excluir
+          </button>
+          <button id="cancelDeleteTransaction" class="btn btn-neutral">Cancelar</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Transactions Modal -->
     <dialog id="stakeholderModal" class="modal w-screen">
       <div class="modal-box">
         <div class="flex justify-between items-end">

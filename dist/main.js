@@ -7,6 +7,9 @@ import { StakeholderList, } from "./schemas/stakeholderSchema.js";
 // ##############################################################
 // Modal for adding transactions shared across the app
 export const transactionsModal = document.getElementById("transactionsModal");
+// Modal for deleting transactions shared across the app
+export const deleteTransactionsModal = document.getElementById("deleteTransactionsModal");
+// Transaction list instance shared across the app
 export const transactionList = new TransactionList();
 export const stakeholderModal = document.getElementById("stakeholderModal");
 export const stakeholderList = new StakeholderList();
