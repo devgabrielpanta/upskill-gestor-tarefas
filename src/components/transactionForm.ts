@@ -5,7 +5,7 @@ import {
   deleteTransactionsModal,
   stakeholderList,
 } from "../main.js";
-import { StakeholderType } from "../schemas/stakeholderSchema.js";
+import { StakeholderType, Stakeholder } from "../schemas/stakeholderSchema.js";
 import { TransactionType } from "../schemas/transactionSchema.js";
 
 export class AppTransactionForm extends HTMLElement {
@@ -18,6 +18,7 @@ export class AppTransactionForm extends HTMLElement {
   ) as HTMLButtonElement;
   action: "edit" | "delete" | "create" = "create";
   transaction: Transaction | null = null;
+  stakeholder: Stakeholder | null = null;
 
   // Form elements
   inputExpense?: HTMLInputElement;
@@ -133,6 +134,25 @@ export class AppTransactionForm extends HTMLElement {
     this.btnCancelDelete.addEventListener("click", () => {
       this.resetAndClose();
     });
+
+    // Add Transaction for Stakeholder Listener
+    document.addEventListener(
+      "addTransactionForStakeholder",
+      (event: Event) => {
+        const stakeholder = (event as CustomEvent).detail.stakeholder;
+        this.addTransactionForStakeholder(stakeholder);
+      },
+    );
+  }
+
+  addTransactionForStakeholder(stakeholder: Stakeholder): void {
+    this.stakeholder = stakeholder;
+    this.action = "create";
+    this.modal.showModal();
+    this.listStakeholders();
+    if (this.selectStakeholder) {
+      this.selectStakeholder.value = stakeholder.id;
+    }
   }
 
   setTransactionData(transaction: Transaction) {
@@ -175,6 +195,12 @@ export class AppTransactionForm extends HTMLElement {
       if (this.action !== "create" && this.transaction) {
         this.selectStakeholder.innerHTML = this.createStakeholderOption(
           this.transaction.stakeholder,
+          true,
+        ).outerHTML;
+      }
+      if (this.action === "create" && this.stakeholder) {
+        this.selectStakeholder.innerHTML = this.createStakeholderOption(
+          this.stakeholder,
           true,
         ).outerHTML;
       } else {

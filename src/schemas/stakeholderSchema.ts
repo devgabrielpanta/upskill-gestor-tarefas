@@ -99,11 +99,17 @@ export class Stakeholder implements StakeholderType {
           case "delete":
             this.startEditOrDelete(true);
             break;
+          case "add-transaction":
+            const addTransactionEvent = new CustomEvent(
+              "addTransactionForStakeholder",
+              {
+                detail: { stakeholder: this },
+              },
+            );
+            document.dispatchEvent(addTransactionEvent);
+            break;
           case "view-transactions":
             // Handle view transactions action
-            break;
-          case "add-transaction":
-            // Handle add transaction action
             break;
         }
       });

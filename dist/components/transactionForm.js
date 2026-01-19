@@ -7,6 +7,7 @@ export class AppTransactionForm extends HTMLElement {
         this.btnCloseModal = this.modal.querySelector(".close-modal");
         this.action = "create";
         this.transaction = null;
+        this.stakeholder = null;
         // Delete Modal elements
         this.deleteModal = deleteTransactionsModal;
         this.btnConfirmDelete = this.deleteModal.querySelector("#confirmDeleteTransaction");
@@ -83,6 +84,20 @@ export class AppTransactionForm extends HTMLElement {
         this.btnCancelDelete.addEventListener("click", () => {
             this.resetAndClose();
         });
+        // Add Transaction for Stakeholder Listener
+        document.addEventListener("addTransactionForStakeholder", (event) => {
+            const stakeholder = event.detail.stakeholder;
+            this.addTransactionForStakeholder(stakeholder);
+        });
+    }
+    addTransactionForStakeholder(stakeholder) {
+        this.stakeholder = stakeholder;
+        this.action = "create";
+        this.modal.showModal();
+        this.listStakeholders();
+        if (this.selectStakeholder) {
+            this.selectStakeholder.value = stakeholder.id;
+        }
     }
     setTransactionData(transaction) {
         this.transaction = transaction;
@@ -123,6 +138,9 @@ export class AppTransactionForm extends HTMLElement {
         if (this.selectStakeholder) {
             if (this.action !== "create" && this.transaction) {
                 this.selectStakeholder.innerHTML = this.createStakeholderOption(this.transaction.stakeholder, true).outerHTML;
+            }
+            if (this.action === "create" && this.stakeholder) {
+                this.selectStakeholder.innerHTML = this.createStakeholderOption(this.stakeholder, true).outerHTML;
             }
             else {
                 stakeholderList.stakeholders.forEach((stakeholder) => {
