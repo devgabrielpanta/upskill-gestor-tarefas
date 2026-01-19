@@ -73,10 +73,10 @@
 
           <div
             id="mainContent"
-            class="bg-base-100 rounded-box p-6 h-full overflow-y-auto"
+            class="bg-base-100 rounded-box p-6 h-full overflow-y-auto grid grid-cols-1"
           >
             <!-- Transactions -->
-            <div id="transactionsContainer">
+            <div id="transactionsContainer" class="hidden">
               <table id="taskTable" class="table table-zebra">
                 <thead>
                   <tr>
@@ -100,7 +100,7 @@
             <!-- Stakeholders -->
             <div
               id="stakeholderContainer"
-              class="hidden flex flex-row justify-center items-center gap-4 w-full overflow-x-auto"
+              class="flex flex-row justify-center items-center gap-4 w-full overflow-x-auto"
             ></div>
           </div>
         </main>
@@ -226,7 +226,7 @@
       </div>
     </dialog>
 
-    <!-- Transactions Modal -->
+    <!-- Stakeholder Modal -->
     <dialog id="stakeholderModal" class="modal w-screen">
       <div class="modal-box">
         <div class="flex justify-between items-end">
@@ -240,6 +240,24 @@
         >
           <app-stakeholder-form></app-stakeholder-form>
         </form>
+      </div>
+    </dialog>
+
+    <!-- Delete Stakeholder Confirmation -->
+    <dialog id="deleteStakeholderModal" class="modal w-screen">
+      <div
+        class="modal-box flex flex-col justify-center items-center py-10 gap-4"
+      >
+        <h3 class="text-lg font-bold mb-6">Excluir Stakeholder</h3>
+        <p>Tem certeza que deseja excluir este stakeholder?</p>
+        <div class="flex gap-4">
+          <button id="confirmDeleteStakeholder" class="btn btn-error">
+            Excluir
+          </button>
+          <button id="cancelDeleteStakeholder" class="btn btn-neutral">
+            Cancelar
+          </button>
+        </div>
       </div>
     </dialog>
 

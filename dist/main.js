@@ -14,6 +14,7 @@ export const deleteTransactionsModal = document.getElementById("deleteTransactio
 // Transaction list instance shared across the app
 export const transactionList = new TransactionList();
 export const stakeholderModal = document.getElementById("stakeholderModal");
+export const deleteStakeholderModal = document.getElementById("deleteStakeholderModal");
 export const stakeholderList = new StakeholderList();
 // Feedback alert instance shared across the app
 export const feedbackAlert = new AppFeedbackAlert();

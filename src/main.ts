@@ -31,6 +31,9 @@ export const transactionList = new TransactionList();
 export const stakeholderModal = document.getElementById(
   "stakeholderModal",
 ) as HTMLDialogElement;
+export const deleteStakeholderModal = document.getElementById(
+  "deleteStakeholderModal",
+) as HTMLDialogElement;
 export const stakeholderList = new StakeholderList();
 
 // Feedback alert instance shared across the app

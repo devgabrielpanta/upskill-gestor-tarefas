@@ -145,97 +145,6 @@ export class Transaction implements TransactionType {
     return line;
   }
 
-  /**
-  createTransactionElement(): HTMLTableRowElement {
-
-    const tr = document.createElement("tr");
-    tr.className = "relative";
-
-    // Checkbox
-    const filled = document.createElement("td");
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.className = "checkbox checkbox-xs";
-    if (this.type === "income") {
-      checkbox.classList.add("checkbox-success");
-    } else {
-      checkbox.classList.add("checkbox-error");
-    }
-    checkbox.checked = this.filled;
-    filled.appendChild(checkbox);
-
-    // Date
-    const date = document.createElement("td");
-    date.textContent = this.date.toLocaleDateString();
-
-    // Description
-    const description = document.createElement("td");
-    description.textContent = this.description;
-
-    // Stakeholder
-    const stakeholder = document.createElement("td");
-    stakeholder.textContent = this.stakeholder.name;
-
-    // Income and Expense
-    const income = document.createElement("td");
-    income.textContent = "-";
-
-    const expense = document.createElement("td");
-    expense.textContent = "-";
-
-    if (this.type === "income") {
-      income.textContent = this.amount.toFixed(2);
-      income.className = "text-green-600";
-    } else {
-      expense.textContent = (-this.amount).toFixed(2);
-      expense.className = "text-red-600";
-    }
-
-    // Edit Button
-    const btnEdit = document.createElement("button");
-    btnEdit.className =
-      "btn btn-xs btn-neutral btn-square tooltip tooltip-left";
-    btnEdit.setAttribute("data-tip", "Editar");
-    btnEdit.setAttribute("data-action", "edit");
-    btnEdit.textContent = "✏️";
-
-    // Delete Button
-    const btnDelete = document.createElement("button");
-    btnDelete.className =
-      "btn btn-xs btn-neutral btn-square tooltip tooltip-left";
-    btnDelete.setAttribute("data-tip", "Excluir");
-    btnDelete.setAttribute("data-action", "delete");
-    btnDelete.textContent = "🗑️";
-
-    // Buttons Wrapper
-    const btnWrapper = document.createElement("td");
-    btnWrapper.className = "flex gap-2 w-fit";
-    btnWrapper.appendChild(btnEdit);
-    btnWrapper.appendChild(btnDelete);
-
-    tr.appendChild(filled);
-    tr.appendChild(date);
-    tr.appendChild(stakeholder);
-    tr.appendChild(description);
-    tr.appendChild(income);
-    tr.appendChild(expense);
-    tr.appendChild(btnWrapper);
-
-    checkbox.addEventListener("change", (e) => {
-      this.handleFilledToggle();
-    });
-
-    btnEdit.addEventListener("click", () => {
-      this.startEditOrDelete(false);
-    });
-
-    btnDelete.addEventListener("click", (e) => {
-      this.startEditOrDelete(true);
-    });
-
-    return tr;
-  }
-    */
   startEditOrDelete(deleting: boolean = false): void {
     const edit = new CustomEvent("editTransaction", {
       detail: { transaction: this },
@@ -397,15 +306,4 @@ class TransactionRow {
     td.append(btnEdit, btnDelete);
     return td;
   }
-
-  /* ==========================
-   * ACTIONS
-   * ========================== */
-
-  private handleFilledToggle() {
-    this.data.filled = this.checkbox.checked;
-    // 🔔 aqui você pode disparar um update no backend
-  }
-
-  private startEdit(isDelete: boolean) {}
 }

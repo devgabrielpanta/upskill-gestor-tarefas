@@ -1,17 +1,38 @@
-import { stakeholderModal, stakeholderList } from "../main.js";
-import { StakeholderType } from "../schemas/stakeholderSchema.js";
+import {
+  stakeholderModal,
+  stakeholderList,
+  deleteStakeholderModal,
+} from "../main.js";
+import {
+  Stakeholder,
+  StakeholderType,
+  StakeholderActionType,
+} from "../schemas/stakeholderSchema.js";
 
 export class AppStakeholderForm extends HTMLElement {
   modal: HTMLDialogElement = stakeholderModal;
   form: HTMLFormElement = document.getElementById(
-    "stakeholderForm"
+    "stakeholderForm",
   ) as HTMLFormElement;
   btnCloseModal: HTMLButtonElement = this.modal.querySelector(
-    ".close-modal"
+    ".close-modal",
   ) as HTMLButtonElement;
+  action: StakeholderActionType = "create";
+  stakeholder: Stakeholder | null = null;
 
+  // Form Fields
+  inputName?: HTMLInputElement;
   inputCustomer?: HTMLInputElement;
   inputSupplier?: HTMLInputElement;
+
+  // Delete Modal elements
+  deleteModal: HTMLDialogElement = deleteStakeholderModal;
+  btnConfirmDelete: HTMLButtonElement = this.deleteModal.querySelector(
+    "#confirmDeleteStakeholder",
+  ) as HTMLButtonElement;
+  btnCancelDelete: HTMLButtonElement = this.deleteModal.querySelector(
+    "#cancelDeleteStakeholder",
+  ) as HTMLButtonElement;
 
   connectedCallback() {
     this.btnCloseModal.addEventListener("click", () => {
@@ -24,18 +45,22 @@ export class AppStakeholderForm extends HTMLElement {
 
   cachedElements() {
     this.inputCustomer = this.form.querySelector(
-      'input[name="customerStakeholder"]'
+      'input[name="customerStakeholder"]',
     ) as HTMLInputElement;
 
     this.inputSupplier = this.form.querySelector(
-      'input[name="supplierStakeholder"]'
+      'input[name="supplierStakeholder"]',
+    ) as HTMLInputElement;
+
+    this.inputName = this.form.querySelector(
+      'input[name="name"]',
     ) as HTMLInputElement;
   }
 
   bindEvents() {
     this.form.addEventListener("submit", (event) => this.handleSubmit(event));
 
-    // Toggle income/expense radio buttons
+    // Toggle customer/supplier radio buttons
     if (this.inputCustomer) {
       this.inputCustomer.addEventListener("change", (event) => {
         this.inputSupplier!.checked = !(event.target as HTMLInputElement)
@@ -48,6 +73,50 @@ export class AppStakeholderForm extends HTMLElement {
           .checked;
       });
     }
+
+    // Edit/Delete Transaction Listeners
+    document.addEventListener("editStakeholder", (event: Event) => {
+      const stakeholder = (event as CustomEvent).detail.stakeholder;
+      this.setStakeholderData(stakeholder);
+      this.action = "edit";
+      this.modal.showModal();
+    });
+    document.addEventListener("deleteStakeholder", (event: Event) => {
+      this.action = "delete";
+      this.deleteModal.showModal();
+    });
+
+    // Delete Modal Listeners
+    this.btnConfirmDelete.addEventListener("click", () => {
+      if (this.stakeholder) {
+        stakeholderList.deleteStakeholder(this.stakeholder);
+      }
+      this.resetAndClose();
+    });
+
+    this.btnCancelDelete.addEventListener("click", () => {
+      this.resetAndClose();
+    });
+  }
+
+  setStakeholderData(stakeholder: Stakeholder) {
+    this.stakeholder = stakeholder;
+    this.inputName!.value = stakeholder.name;
+    if (stakeholder.role === "customer") {
+      this.inputCustomer!.checked = true;
+      this.inputSupplier!.checked = false;
+    } else {
+      this.inputSupplier!.checked = true;
+      this.inputCustomer!.checked = false;
+    }
+  }
+
+  resetAndClose() {
+    this.modal.close();
+    this.deleteModal.close();
+    this.form.reset();
+    this.action = "create";
+    this.stakeholder = null;
   }
 
   handleSubmit(event: Event) {
@@ -60,9 +129,13 @@ export class AppStakeholderForm extends HTMLElement {
       role: role,
       iconUrl: "src/assets/icons/user-icon.svg" as string,
     };
-    stakeholderList.addStakeholder(stakeholderData);
-    this.form.reset();
-    this.modal.close();
+    if (this.action === "edit" && this.stakeholder) {
+      stakeholderData.id = this.stakeholder.id;
+      stakeholderList.updateStakeholder(stakeholderData);
+    } else {
+      stakeholderList.addStakeholder(stakeholderData);
+    }
+    this.resetAndClose();
   }
 
   render() {
