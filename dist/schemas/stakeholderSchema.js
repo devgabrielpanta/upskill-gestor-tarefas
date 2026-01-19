@@ -37,6 +37,7 @@ export class StakeholderList {
 }
 export class Stakeholder {
     constructor(id, name, role, iconUrl) {
+        this.active = true;
         this.id = id;
         this.name = name;
         this.role = role;
@@ -66,6 +67,11 @@ export class Stakeholder {
                 }
             });
         });
+        const toggle = this.cardElement.el.querySelector("input[data-action='toggle-active']");
+        toggle?.addEventListener("change", () => {
+            this.active = !this.active;
+            this.cardElement.update({ active: this.active });
+        });
     }
     startEditOrDelete(deleting = false) {
         const edit = new CustomEvent("editStakeholder", {
@@ -89,9 +95,8 @@ class StakeholderCard {
     render() {
         this.el = document.createElement("div");
         this.el.className =
-            "relative card card-xs bg-base-300 p-3 shadow-md flex justify-center items-center gap-2 max-w-30";
-        this.el.dataset.id = this.data.id;
-        this.el.append(this.createDropdown(), this.createFigure(), this.createBody());
+            "relative card card-xs bg-primary-content p-3 shadow-md flex justify-center items-center gap-2 max-w-30";
+        this.el.append(this.createToogle(), this.createDropdown(), this.createFigure(), this.createBody());
         this.updateDOM();
         return this.el;
     }
@@ -117,6 +122,18 @@ class StakeholderCard {
         this.title.textContent = this.data.name;
         this.iconImg.src = this.data.iconUrl;
         this.iconImg.alt = `${this.data.name} icon`;
+        if (this.data.active) {
+            this.el.classList.remove("bg-base-300");
+            this.el.classList.add("bg-primary-content");
+            this.el.classList.remove("opacity-50");
+            this.el.classList.add("opacity-100");
+        }
+        else {
+            this.el.classList.remove("bg-primary-content");
+            this.el.classList.add("bg-base-300");
+            this.el.classList.remove("opacity-100");
+            this.el.classList.add("opacity-50");
+        }
     }
     /* ==========================
      * ELEMENT CREATORS
@@ -128,7 +145,7 @@ class StakeholderCard {
       <div tabindex="0" role="button" class="btn btn-xs btn-ghost btn-square">
         <img class="w-4 h-4" src="src/assets/icons/menuOptionsIcon.svg" alt="Menu"/>
       </div>
-      <ul tabindex="-1" class="dropdown-content menu bg-base-100 rounded-box z-1 w-36 p-2 shadow-sm">
+      <ul tabindex="-1" class="dropdown-content menu bg-base-100 rounded-box z-20 w-36 p-2 shadow-sm">
         <li><button data-action="edit">Editar</button></li>
         <li><button data-action="delete">Excluir</button></li>
         <li><button data-action="view-transactions">Ver transações</button></li>
@@ -138,6 +155,7 @@ class StakeholderCard {
     }
     createFigure() {
         const figure = document.createElement("figure");
+        figure.className = "mt-4 flex justify-center items-center";
         this.iconImg = document.createElement("img");
         this.iconImg.className = "w-10 h-10";
         figure.appendChild(this.iconImg);
@@ -154,5 +172,14 @@ class StakeholderCard {
         this.btnAddTransaction.textContent = "+ Transação";
         body.append(this.title, this.btnAddTransaction);
         return body;
+    }
+    createToogle() {
+        const toggle = document.createElement("input");
+        const checked = this.data.active;
+        toggle.type = "checkbox";
+        toggle.className = `toggle toggle-sm absolute top-1 left-1 ${checked ? "toggle-success" : "toggle-neutral"}`;
+        toggle.checked = checked;
+        toggle.dataset.action = "toggle-active";
+        return toggle;
     }
 }

@@ -91,12 +91,14 @@ const stakeholder1 = {
     name: "Client A",
     role: "customer",
     iconUrl: "src/assets/icons/user-icon.svg",
+    active: true,
 };
 const stakeholder2 = {
     id: new Date().getTime().toString(),
     name: "Stationery Store",
     role: "supplier",
     iconUrl: "src/assets/icons/user-icon.svg",
+    active: true,
 };
 stakeholderList.addStakeholder(stakeholder1);
 stakeholderList.addStakeholder(stakeholder2);

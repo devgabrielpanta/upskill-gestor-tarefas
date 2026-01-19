@@ -128,6 +128,7 @@ export class AppStakeholderForm extends HTMLElement {
       name: data.get("name") as string,
       role: role,
       iconUrl: "src/assets/icons/user-icon.svg" as string,
+      active: true,
     };
     if (this.action === "edit" && this.stakeholder) {
       stakeholderData.id = this.stakeholder.id;
