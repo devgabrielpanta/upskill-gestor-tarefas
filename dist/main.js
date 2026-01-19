@@ -1,4 +1,4 @@
-import { TransactionList, } from "./schemas/transactionSchema.js";
+import { TransactionList } from "./schemas/transactionSchema.js";
 import { AppTransactionForm } from "./components/transactionForm.js";
 import { AppStakeholderForm } from "./components/stakeholderForm.js";
 import { StakeholderList, } from "./schemas/stakeholderSchema.js";
@@ -65,6 +65,7 @@ const transaction1 = {
     description: "Freelance Project",
     type: "income",
     stakeholder: stakeholder1,
+    filled: false,
 };
 const transaction2 = {
     id: new Date().getTime().toString(),
@@ -73,6 +74,7 @@ const transaction2 = {
     description: "Office Supplies",
     type: "expense",
     stakeholder: stakeholder2,
+    filled: false,
 };
 transactionList.addTransaction(transaction1);
 transactionList.addTransaction(transaction2);

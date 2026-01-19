@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt" data-theme="light">
   <head>
     <meta charset="UTF-8" />
@@ -7,11 +7,6 @@
     <!--Tailwind CSS + DaisyUI-->
     <link
       href="https://cdn.jsdelivr.net/npm/daisyui@5"
-      rel="stylesheet"
-      type="text/css"
-    />
-    <link
-      href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css"
       rel="stylesheet"
       type="text/css"
     />
@@ -34,9 +29,8 @@
       </div>
     </header>
 
-    <!-- Display Stakeholders List -->
+    <!-- Stakeholders List -->
     <section class="flex flex-col w-full p-4">
-      <h2 class="text-lg font-bold">Clientes/Fornecedores</h2>
       <div
         id="stakeholderContainer"
         class="flex flex-row justify-center items-center gap-4 w-full overflow-x-auto"
@@ -77,7 +71,7 @@
       </div>
     </dialog>
 
-    <dialog id="stakeholderModal" class="modal w-screen" open>
+    <dialog id="stakeholderModal" class="modal w-screen">
       <div class="modal-box">
         <div class="flex justify-between items-end">
           <h3 class="text-lg font-bold">Cliente/Fornecedor</h3>

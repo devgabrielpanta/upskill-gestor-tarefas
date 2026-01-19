@@ -1,7 +1,4 @@
-import {
-  TransactionType,
-  TransactionList,
-} from "./schemas/transactionSchema.js";
+import { TransactionList, TransactionType } from "./schemas/transactionSchema.js";
 import { AppTransactionForm } from "./components/transactionForm.js";
 import { AppStakeholderForm } from "./components/stakeholderForm.js";
 import {
@@ -15,12 +12,12 @@ import {
 
 // Modal for adding transactions shared across the app
 export const transactionsModal = document.getElementById(
-  "transactionsModal"
+  "transactionsModal",
 ) as HTMLDialogElement;
 export const transactionList = new TransactionList();
 
 export const stakeholderModal = document.getElementById(
-  "stakeholderModal"
+  "stakeholderModal",
 ) as HTMLDialogElement;
 
 export const stakeholderList = new StakeholderList();
@@ -41,7 +38,7 @@ customElements.define("app-stakeholder-form", AppStakeholderForm);
 
 // Button to open the transaction modal
 const btnAddTransaction = document.getElementById(
-  "btnAddTransaction"
+  "btnAddTransaction",
 ) as HTMLButtonElement;
 
 if (btnAddTransaction) {
@@ -56,7 +53,7 @@ if (btnAddTransaction) {
 //    Open Stakeholder Modal From Button
 // ########################################
 const btnAddStakeholder = document.getElementById(
-  "btnAddStakeholder"
+  "btnAddStakeholder",
 ) as HTMLButtonElement;
 
 if (btnAddStakeholder) {
@@ -92,6 +89,7 @@ const transaction1: TransactionType = {
   description: "Freelance Project",
   type: "income",
   stakeholder: stakeholder1,
+  filled: false,
 };
 const transaction2: TransactionType = {
   id: new Date().getTime().toString(),
@@ -100,6 +98,7 @@ const transaction2: TransactionType = {
   description: "Office Supplies",
   type: "expense",
   stakeholder: stakeholder2,
+  filled: false,
 };
 
 transactionList.addTransaction(transaction1);

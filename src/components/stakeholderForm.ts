@@ -1,5 +1,5 @@
 import { stakeholderModal, stakeholderList } from "../main.js";
-import { StakeholderType } from "../schemas/stakeholderSchema";
+import { StakeholderType } from "../schemas/stakeholderSchema.js";
 
 export class AppStakeholderForm extends HTMLElement {
   modal: HTMLDialogElement = stakeholderModal;

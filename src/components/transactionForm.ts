@@ -1,27 +1,34 @@
-import { TransactionType } from "../schemas/transactionSchema";
+import { Transaction } from "../schemas/transactionSchema.js";
 import {
   transactionList,
   transactionsModal,
   stakeholderList,
 } from "../main.js";
+import { StakeholderType } from "../schemas/stakeholderSchema.js";
+import { TransactionType } from "../schemas/transactionSchema.js";
 
 export class AppTransactionForm extends HTMLElement {
   modal: HTMLDialogElement = transactionsModal;
   form: HTMLFormElement = document.getElementById(
-    "transactionsForm"
+    "transactionsForm",
   ) as HTMLFormElement;
   btnCloseModal: HTMLButtonElement = this.modal.querySelector(
-    ".close-modal"
+    ".close-modal",
   ) as HTMLButtonElement;
+  action: "edit" | "delete" | "create" = "create";
+  transaction: Transaction | null = null;
 
+  // Form elements
   inputExpense?: HTMLInputElement;
   inputIncome?: HTMLInputElement;
   inputAmount?: HTMLInputElement;
+  inputDate?: HTMLInputElement;
+  inputDescription?: HTMLInputElement;
   selectStakeholder?: HTMLSelectElement;
 
   connectedCallback() {
     this.btnCloseModal.addEventListener("click", () => {
-      this.modal.close();
+      this.resetAndClose();
     });
     this.render();
     this.cachedElements();
@@ -30,20 +37,28 @@ export class AppTransactionForm extends HTMLElement {
 
   cachedElements() {
     this.inputExpense = this.form.querySelector(
-      'input[name="expenseTransaction"]'
+      'input[name="expenseTransaction"]',
     ) as HTMLInputElement;
 
     this.inputIncome = this.form.querySelector(
-      'input[name="incomeTransaction"]'
+      'input[name="incomeTransaction"]',
     ) as HTMLInputElement;
 
     this.inputAmount = this.form.querySelector(
-      'input[name="value"]'
+      'input[name="value"]',
     ) as HTMLInputElement;
 
     this.selectStakeholder = this.form.querySelector(
-      'select[name="stakeholder"]'
+      'select[name="stakeholder"]',
     ) as HTMLSelectElement;
+
+    this.inputDate = this.form.querySelector(
+      'input[name="date"]',
+    ) as HTMLInputElement;
+
+    this.inputDescription = this.form.querySelector(
+      'input[name="description"]',
+    ) as HTMLInputElement;
   }
 
   bindEvents() {
@@ -83,22 +98,82 @@ export class AppTransactionForm extends HTMLElement {
       attributes: true,
       attributeFilter: ["open"],
     });
+
+    // Edit/Delete Transaction Listeners
+    document.addEventListener("editTransaction", (event: Event) => {
+      const transaction = (event as CustomEvent).detail.transaction;
+      this.setTransactionData(transaction);
+      this.action = "edit";
+      this.modal.showModal();
+    });
+    document.addEventListener("deleteTransaction", (event: Event) => {
+      this.action = "delete";
+      this.modal.showModal();
+      // ask delete confirmation
+    });
   }
 
-  displayModal() {
-    this.modal.showModal();
+  setTransactionData(transaction: Transaction) {
+    this.transaction = transaction;
+    this.inputAmount!.value = transaction.amount.toString();
+    this.inputDate!.valueAsDate = transaction.date;
+    this.inputDescription!.value = transaction.description;
+    this.selectStakeholder!.value = transaction.stakeholder.id;
+    if (this.selectStakeholder) {
+      Array.from(this.selectStakeholder?.options).forEach((option) => {
+        if (option.value === transaction.stakeholder.id) {
+          option.selected = true;
+        } else {
+          option.selected = false;
+        }
+      });
+    }
+    if (transaction.type === "income") {
+      this.inputIncome!.checked = true;
+      this.inputExpense!.checked = false;
+    } else {
+      this.inputExpense!.checked = true;
+      this.inputIncome!.checked = false;
+    }
+  }
+
+  resetAndClose() {
+    this.modal.close();
+    this.form.reset();
+    this.action = "create";
+    this.transaction = null;
+    if (this.selectStakeholder) {
+      this.selectStakeholder.innerHTML = `<option disabled selected>Selecione...</option>`;
+    }
   }
 
   listStakeholders() {
     if (this.selectStakeholder) {
-      this.selectStakeholder.innerHTML = `<option disabled selected>Selecione...</option>`;
-      stakeholderList.stakeholders.forEach((stakeholder) => {
-        const option = document.createElement("option");
-        option.value = stakeholder.id;
-        option.textContent = stakeholder.name;
-        this.selectStakeholder!.appendChild(option);
-      });
+      if (this.action !== "create" && this.transaction) {
+        this.selectStakeholder.innerHTML = this.createStakeholderOption(
+          this.transaction.stakeholder,
+          true,
+        ).outerHTML;
+      } else {
+        stakeholderList.stakeholders.forEach((stakeholder) => {
+          const option = this.createStakeholderOption(stakeholder);
+          this.selectStakeholder!.appendChild(option);
+        });
+      }
     }
+  }
+
+  createStakeholderOption(
+    stakeholder: StakeholderType,
+    selected: boolean = false,
+  ): HTMLOptionElement {
+    const option = document.createElement("option");
+    option.value = stakeholder.id;
+    option.textContent = stakeholder.name;
+    if (selected) {
+      option.setAttribute("selected", "true");
+    }
+    return option;
   }
 
   handleSubmit(event: Event) {
@@ -112,8 +187,9 @@ export class AppTransactionForm extends HTMLElement {
       description: data.get("description") as string,
       type: type,
       stakeholder: stakeholderList.stakeholders.find(
-        (s) => s.id === (data.get("stakeholder") as string)
+        (s) => s.id === (data.get("stakeholder") as string),
       )!,
+      filled: false,
     };
     transactionList.addTransaction(transactionData);
     this.form.reset();
