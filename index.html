@@ -15,45 +15,181 @@
   </head>
   <body>
     <!-- Header -->
-    <header class="navbar relative">
-      <h1 class="navbar-start text-xl font-bold">Gestão Financeira</h1>
+    <div class="drawer lg:drawer-open min-h-screen">
+      <input id="my-drawer-3" type="checkbox" class="drawer-toggle" />
 
-      <div class="navbar-end flex flex-row justify-end items-center gap-4">
-        <button id="btnAddStakeholder" class="btn btn-info">
-          Adicionar cliente/fornecedor
-        </button>
+      <!-- Conteúdo principal -->
+      <div class="drawer-content flex flex-col">
+        <!-- Header -->
+        <header class="navbar bg-base-200 px-4 md:hidden">
+          <div class="flex-none lg:hidden">
+            <label for="my-drawer-3" class="btn btn-square btn-ghost">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                class="inline-block h-6 w-6 stroke-current"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+            </label>
+          </div>
+          <div class="flex-1 ml-2">
+            <img
+              img-logo
+              src="src/assets//images/logotipos/gabrielpanta-dark.svg"
+              alt="Logo"
+              class="h-10 w-auto"
+            />
+          </div>
+        </header>
 
-        <button id="btnAddTransaction" class="btn btn-primary">
-          Adicionar Transação
-        </button>
+        <!-- Grid do conteúdo -->
+        <main
+          id="main"
+          class="flex flex-col w-full h-full md:h-screen md:max-h-screen overflow-y-hidden bg-base-300 p-6"
+        >
+          <!-- Header -->
+          <header class="navbar relative">
+            <h1 class="navbar-start text-xl font-bold">Tarefas Financeiras</h1>
+
+            <div
+              class="navbar-end flex flex-col md:flex-row justify-end items-center gap-4"
+            >
+              <button id="btnAddStakeholder" class="btn btn-info">
+                Adicionar cliente/fornecedor
+              </button>
+
+              <button id="btnAddTransaction" class="btn btn-primary">
+                Adicionar Transação
+              </button>
+            </div>
+          </header>
+
+          <div
+            id="mainContent"
+            class="bg-base-100 rounded-box p-6 h-full overflow-y-auto"
+          >
+            <!-- Transactions -->
+            <div id="transactionsContainer">
+              <table id="taskTable" class="table table-zebra">
+                <thead>
+                  <tr>
+                    <th>
+                      <input
+                        type="checkbox"
+                        class="checkbox checkbox-xs"
+                        onclick="return false;"
+                      />
+                    </th>
+                    <th>Data</th>
+                    <th>Parte Interessada</th>
+                    <th>Descrição</th>
+                    <th>Entradas</th>
+                    <th>Saídas</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <!-- Stakeholders -->
+            <div
+              id="stakeholderContainer"
+              class="hidden flex flex-row justify-center items-center gap-4 w-full overflow-x-auto"
+            ></div>
+          </div>
+        </main>
       </div>
-    </header>
 
-    <!-- Stakeholders List -->
-    <section class="flex flex-col w-full p-4">
-      <div
-        id="stakeholderContainer"
-        class="flex flex-row justify-center items-center gap-4 w-full overflow-x-auto"
-      ></div>
-    </section>
+      <!-- Sidebar -->
+      <div class="drawer-side">
+        <label for="my-drawer-3" class="drawer-overlay"></label>
+        <aside
+          class="grid grid-cols-1 grid-rows-[40px_1fr_40px] bg-base-100 w-60 min-h-full p-4 border-r border-base-300"
+        >
+          <div class="flex w-full items-center justify-center pt-4">
+            <img
+              img-logo
+              src="src/assets//images/logotipos/gabrielpanta-dark.svg"
+              alt="Logo"
+              class="h-12 w-auto"
+            />
+          </div>
+          <ul id="navbar" class="menu gap-4 w-full my-10">
+            <li>
+              <a href="#home">
+                <!-- Home -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-5 h-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M3 12l9-9 9 9M4 10v10a1 1 0 001 1h5m4 0h5a1 1 0 001-1V10"
+                  />
+                </svg>
+                <span>Home</span>
+              </a>
+            </li>
 
-    <!-- Display Transactions List -->
-    <section class="flex flex-col w-full p-4">
-      <h2 class="text-lg font-bold">Transações</h2>
-      <table id="taskTable" class="table table-zebra">
-        <thead>
-          <tr>
-            <th></th>
-            <th>Data</th>
-            <th>Parte Interessada</th>
-            <th>Descrição</th>
-            <th>Entradas</th>
-            <th>Saídas</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </section>
+            <li>
+              <a href="#transactions">
+                <!-- transactions -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-5 h-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 12h6m-6 4h6M7 4h10a2 2 0 012 2v12a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z"
+                  />
+                </svg>
+                <span>Transações</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="#stakeholders">
+                <!-- stakeholders -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-5 h-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2m4 0H4a2 2 0 00-2 2v9a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"
+                  />
+                </svg>
+                <span>Stakeholders</span>
+              </a>
+            </li>
+          </ul>
+          <div class="flex flex-row justify-center items-center gap-2">
+            <!-- Theme Toggle Button -->
+          </div>
+        </aside>
+      </div>
+    </div>
 
     <!-- Transactions Modal -->
     <dialog id="transactionsModal" class="modal w-screen">

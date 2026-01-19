@@ -47,6 +47,48 @@ customElements.define("app-stakeholder-form", AppStakeholderForm);
 // ##############################################################
 
 // ########################################
+//    Router
+// ########################################
+
+const navbar = document.getElementById("navbar") as HTMLUListElement;
+const transactionsContainer = document.querySelector(
+  "#transactionsContainer",
+) as HTMLDivElement;
+const stakeholderContainer = document.querySelector(
+  "#stakeholderContainer",
+) as HTMLDivElement;
+if (navbar) {
+  const navLinks = navbar.querySelectorAll("a");
+  navLinks.forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const target = link.getAttribute("href")?.substring(1);
+      if (
+        target === "home" ||
+        target === "transactions" ||
+        target === "stakeholders"
+      ) {
+        navLinks.forEach((lnk) => lnk.classList.remove("menu-active"));
+        transactionsContainer.classList.add("hidden");
+        stakeholderContainer.classList.add("hidden");
+        switch (target) {
+          case "home":
+            break;
+          case "transactions":
+            transactionsContainer.classList.remove("hidden");
+            link.classList.add("menu-active");
+            break;
+          case "stakeholders":
+            stakeholderContainer.classList.remove("hidden");
+            link.classList.add("menu-active");
+            break;
+        }
+      }
+    });
+  });
+}
+
+// ########################################
 //    Open Transaction Modal From Button
 // ########################################
 
