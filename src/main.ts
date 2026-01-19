@@ -1,10 +1,16 @@
-import { TransactionList, TransactionType } from "./schemas/transactionSchema.js";
+import {
+  TransactionList,
+  TransactionType,
+} from "./schemas/transactionSchema.js";
 import { AppTransactionForm } from "./components/transactionForm.js";
 import { AppStakeholderForm } from "./components/stakeholderForm.js";
+import { AppFeedbackAlert } from "./components/feedbackAlert.js";
 import {
   StakeholderType,
   StakeholderList,
 } from "./schemas/stakeholderSchema.js";
+
+export let mounted: boolean = false;
 
 // ##############################################################
 //                  Shared Selectors and Instances
@@ -25,8 +31,10 @@ export const transactionList = new TransactionList();
 export const stakeholderModal = document.getElementById(
   "stakeholderModal",
 ) as HTMLDialogElement;
-
 export const stakeholderList = new StakeholderList();
+
+// Feedback alert instance shared across the app
+export const feedbackAlert = new AppFeedbackAlert();
 
 // ##############################################################
 //                         Custom Elements
@@ -109,3 +117,5 @@ const transaction2: TransactionType = {
 
 transactionList.addTransaction(transaction1);
 transactionList.addTransaction(transaction2);
+
+mounted = true;

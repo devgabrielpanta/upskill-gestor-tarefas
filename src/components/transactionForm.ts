@@ -214,9 +214,13 @@ export class AppTransactionForm extends HTMLElement {
       )!,
       filled: false,
     };
-    transactionList.addTransaction(transactionData);
-    this.form.reset();
-    this.modal.close();
+    if (this.action === "edit" && this.transaction) {
+      transactionData.id = this.transaction.id;
+      transactionList.updateTransaction(transactionData);
+    } else {
+      transactionList.addTransaction(transactionData);
+    }
+    this.resetAndClose();
   }
 
   render() {

@@ -154,9 +154,14 @@ export class AppTransactionForm extends HTMLElement {
             stakeholder: stakeholderList.stakeholders.find((s) => s.id === data.get("stakeholder")),
             filled: false,
         };
-        transactionList.addTransaction(transactionData);
-        this.form.reset();
-        this.modal.close();
+        if (this.action === "edit" && this.transaction) {
+            transactionData.id = this.transaction.id;
+            transactionList.updateTransaction(transactionData);
+        }
+        else {
+            transactionList.addTransaction(transactionData);
+        }
+        this.resetAndClose();
     }
     render() {
         this.form.innerHTML = /*html*/ `
