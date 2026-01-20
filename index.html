@@ -87,19 +87,78 @@
                         onclick="return false;"
                       />
                     </th>
-                    <th>Data</th>
-                    <th>Parte Interessada</th>
-                    <th>Descrição</th>
-                    <th>Entradas</th>
-                    <th>Saídas</th>
+                    <th>
+                      Data
+                      <button
+                        data-sort="date"
+                        data-display="asc"
+                        class="btn btn-xs btn-ghost"
+                      >
+                        <img
+                          class="w-3 h-3"
+                          src="src//assets/icons/sortIcon.svg"
+                        />
+                      </button>
+                    </th>
+                    <th>
+                      Parte Interessada
+                      <button
+                        data-sort="stakeholder"
+                        data-display="asc"
+                        class="btn btn-xs btn-ghost"
+                      >
+                        <img
+                          class="w-3 h-3"
+                          src="src//assets/icons/sortIcon.svg"
+                        />
+                      </button>
+                    </th>
+                    <th>
+                      Descrição
+                      <button
+                        data-sort="description"
+                        data-display="asc"
+                        class="btn btn-xs btn-ghost"
+                      >
+                        <img
+                          class="w-3 h-3"
+                          src="src//assets/icons/sortIcon.svg"
+                        />
+                      </button>
+                    </th>
+                    <th>
+                      Entradas
+                      <button
+                        data-sort="income"
+                        data-display="asc"
+                        class="btn btn-xs btn-ghost"
+                      >
+                        <img
+                          class="w-3 h-3"
+                          src="src//assets/icons/sortIcon.svg"
+                        />
+                      </button>
+                    </th>
+                    <th>
+                      Saídas
+                      <button
+                        data-sort="expense"
+                        data-display="asc"
+                        class="btn btn-xs btn-ghost"
+                      >
+                        <img
+                          class="w-3 h-3"
+                          src="src//assets/icons/sortIcon.svg"
+                        />
+                      </button>
+                    </th>
                   </tr>
                 </thead>
                 <tbody></tbody>
                 <tfoot>
                   <tr class="font-bold text-neutral">
                     <th></th>
-                    <th id="transactionCount" class="text-left">
-                    </th>
+                    <th id="transactionCount" class="text-left"></th>
                     <th colspan="2" class="text-right">Total:</th>
                     <th id="totalIncome" class="text-green-500"></th>
                     <th id="totalExpense" class="text-red-500"></th>

@@ -70,6 +70,26 @@ export class TransactionList {
                 this.transactionCountElement.textContent = `${this.transactionCount} transações`;
         }
     }
+    sortByField(sortBy, newOrder) {
+        this.transactions.sort((a, b) => {
+            let aValue = a[sortBy];
+            let bValue = b[sortBy];
+            if (aValue instanceof Date && bValue instanceof Date) {
+                aValue = aValue.getTime();
+                bValue = bValue.getTime();
+            }
+            if (newOrder === "asc") {
+                return aValue > bValue ? 1 : -1;
+            }
+            else {
+                return aValue < bValue ? 1 : -1;
+            }
+        });
+        this.table.tBodies[0].innerHTML = "";
+        this.transactions.forEach((transaction) => {
+            this.appendTransaction(transaction);
+        });
+    }
 }
 export class Transaction {
     constructor(date, amount, description, type, stakeholder) {

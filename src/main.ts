@@ -123,6 +123,22 @@ if (btnAddStakeholder) {
   });
 }
 
+// ########################################
+//    Table Sorting
+// ########################################
+transactionList.table
+  .querySelectorAll("button[data-sort]")
+  .forEach((button) => {
+    button.addEventListener("click", () => {
+      const sortBy = button.getAttribute("data-sort") as keyof TransactionType;
+      const currentOrder = button.getAttribute("data-order") as "asc" | "desc";
+      const newOrder = currentOrder === "asc" ? "desc" : "asc";
+      // Toggle the sorting order
+      button.setAttribute("data-order", newOrder);
+      transactionList.sortByField(sortBy, newOrder);
+    });
+  });
+
 // ##############################################################
 //                       Data Mockup
 // ##############################################################
