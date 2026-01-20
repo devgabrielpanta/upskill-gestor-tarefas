@@ -8,7 +8,6 @@ export class TransactionList {
         this.transactionCountElement = document.getElementById("transactionCount");
         this.totalIncome = 0;
         this.totalExpense = 0;
-        this.transactionCount = 0;
     }
     addTransaction(transaction) {
         const newTransaction = new Transaction(transaction.date, transaction.amount, transaction.description, transaction.type, transaction.stakeholder);
@@ -58,8 +57,8 @@ export class TransactionList {
         this.updatedCounts();
     }
     updatedCounts() {
-        this.transactionCount = this.transactions.length;
-        switch (this.transactionCount) {
+        const count = this.transactions.length;
+        switch (count) {
             case 0:
                 this.transactionCountElement.textContent = "Nenhuma transação";
                 break;
@@ -67,7 +66,7 @@ export class TransactionList {
                 this.transactionCountElement.textContent = "1 transação";
                 break;
             default:
-                this.transactionCountElement.textContent = `${this.transactionCount} transações`;
+                this.transactionCountElement.textContent = `${count} transações`;
         }
     }
     sortByField(sortBy, newOrder) {
@@ -88,6 +87,34 @@ export class TransactionList {
         this.table.tBodies[0].innerHTML = "";
         this.transactions.forEach((transaction) => {
             this.appendTransaction(transaction);
+        });
+    }
+    filterByQuery(query) {
+        const normalizedQuery = query.trim().toLowerCase();
+        const hasNumber = /\d/.test(normalizedQuery);
+        this.transactions.forEach((transaction) => {
+            if (query.trim() === "") {
+                transaction.transactionRow.tr.style.display = "";
+                return;
+            }
+            let matches = false;
+            // 🔤 Busca textual
+            if (!hasNumber) {
+                matches =
+                    transaction.description.toLowerCase().includes(normalizedQuery) ||
+                        transaction.stakeholder.name.toLowerCase().includes(normalizedQuery);
+            }
+            // 🔢 Busca numérica (data e/ou valor)
+            if (hasNumber) {
+                const amountAsString = transaction.amount.toString();
+                const dateAsString = transaction.date
+                    .toLocaleDateString("pt-BR") // ex: 10/01/2025
+                    .toLowerCase();
+                matches =
+                    amountAsString.includes(normalizedQuery) ||
+                        dateAsString.includes(normalizedQuery);
+            }
+            transaction.transactionRow.tr.style.display = matches ? "" : "none";
         });
     }
 }
@@ -137,7 +164,7 @@ export class Transaction {
     }
     lineThrough() {
         const line = document.createElement("hr");
-        line.className = "absolute top-1/2 left-14 w-[calc(100%-20rem)] border-t-2";
+        line.className = "absolute top-1/2 left-14 w-[calc(100%-12rem)] border-t-2";
         if (this.type === "income") {
             console.log("income line");
             line.classList.add("border-green-500/40");

@@ -59,8 +59,24 @@
             <h1 class="navbar-start text-xl font-bold">Tarefas Financeiras</h1>
 
             <div
-              class="navbar-end flex flex-col md:flex-row justify-end items-center gap-4"
+              class="flex flex-col md:flex-row justify-end items-center gap-4"
             >
+            <button id="cleanSearch" class="btn hidden">Limpar</button>
+            <label class="input">
+              <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <g
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="2.5"
+                  fill="none"
+                  stroke="currentColor"
+                >
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </g>
+              </svg>
+              <input class="w-40" id="searchBar" type="search" required placeholder="Procurar" />
+            </label>
               <button id="btnAddStakeholder" class="btn btn-info">
                 Adicionar cliente/fornecedor
               </button>
@@ -152,6 +168,19 @@
                         />
                       </button>
                     </th>
+                    <th class="">
+                      <button
+                        id="openFilter"
+                        class="btn btn-xs btn-ghost p-0 m-0"
+                      >
+                        <span class="text-sm font-bold">Filtros</span>
+                        <img
+                          class="w-3 h-3"
+                          src="src/assets/icons/filterIcon.svg"
+                          alt="Filtros"
+                        />
+                      </button>
+                    </th>
                   </tr>
                 </thead>
                 <tbody></tbody>
@@ -169,8 +198,8 @@
             <!-- Stakeholders -->
             <div
               id="stakeholderContainer"
-              class="hidden flex flex-row justify-center items-center gap-4 w-full overflow-x-auto"
-            ></div>
+              class="hidden relative grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] space-y-6 w-full overflow-x-auto p-4"
+            ><div id="stakeholderCounter" class="flex justify-center items-center font-semibold text-wrap p-4 text-center text-sm"></div>
           </div>
         </main>
       </div>
@@ -190,9 +219,10 @@
             />
           </div>
           <ul id="navbar" class="menu gap-4 w-full my-10">
+            <!--Home 
             <li>
               <a href="#home">
-                <!-- Home -->
+                 
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   class="w-5 h-5"
@@ -210,7 +240,7 @@
                 <span>Home</span>
               </a>
             </li>
-
+              -->
             <li>
               <a href="#transactions">
                 <!-- transactions -->

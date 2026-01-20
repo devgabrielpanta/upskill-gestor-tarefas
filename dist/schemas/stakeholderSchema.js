@@ -1,14 +1,16 @@
-import { feedbackAlert } from "../main.js";
+import { feedbackAlert, transactionsContainer, stakeholderContainer, transactionList, searchBar, cleanSearch, setCurrentRoute, } from "../main.js";
 export class StakeholderList {
     constructor() {
         this.stakeholders = [];
         this.container = document.getElementById("stakeholderContainer");
+        this.counterEl = document.getElementById("stakeholderCounter");
     }
     addStakeholder(stakeholder) {
         const newStakeholder = new Stakeholder(stakeholder.id, stakeholder.name, stakeholder.role, stakeholder.iconUrl);
         this.stakeholders.push(newStakeholder);
         this.container.appendChild(newStakeholder.cardElement.el);
-        feedbackAlert.feedbackSuccess("Stakeholder adicionado com sucesso!");
+        this.updatedCounts();
+        feedbackAlert.feedbackSuccess("Cliente/Fornecedor adicionado com sucesso!");
     }
     updateStakeholder(stakeholder) {
         const index = this.stakeholders.findIndex((s) => s.id === stakeholder.id);
@@ -21,18 +23,50 @@ export class StakeholderList {
         current.role = stakeholder.role;
         current.iconUrl = stakeholder.iconUrl;
         current.cardElement.update(stakeholder);
-        feedbackAlert.feedbackSuccess("Stakeholder atualizado com sucesso!");
+        this.updatedCounts();
+        feedbackAlert.feedbackSuccess("Cliente/Fornecedor atualizado com sucesso!");
     }
     deleteStakeholder(stakeholder) {
         const index = this.stakeholders.findIndex((s) => s.id === stakeholder.id);
         if (index === -1) {
-            feedbackAlert.feedbackError("Stakeholder não encontrado para exclusão.");
+            feedbackAlert.feedbackError("Cliente/Fornecedor não encontrado para exclusão.");
             return;
         }
-        const current = this.stakeholders[index + 1];
-        this.stakeholders.splice(index + 1, 1);
+        const current = this.stakeholders[index];
+        this.stakeholders.splice(index, 1);
         current.cardElement.destroy();
-        feedbackAlert.feedbackSuccess("Stakeholder excluído com sucesso!");
+        this.updatedCounts();
+        feedbackAlert.feedbackSuccess("Cliente/Fornecedor excluído com sucesso!");
+    }
+    updatedCounts() {
+        const count = this.stakeholders.length;
+        switch (count) {
+            case 0:
+                this.counterEl.textContent = "Nenhum cliente/fornecedor";
+                break;
+            case 1:
+                this.counterEl.textContent = "1 cliente/fornecedor";
+                break;
+            default:
+                this.counterEl.textContent = `${count} clientes/fornecedores`;
+        }
+    }
+    filterByQuery(query) {
+        this.stakeholders.forEach((stakeholder) => {
+            if (query.trim() === "") {
+                stakeholder.cardElement.el.style.display = "flex";
+                return;
+            }
+            const matches = stakeholder.name
+                .toLowerCase()
+                .includes(query.toLowerCase());
+            if (matches) {
+                stakeholder.cardElement.el.style.display = "flex";
+            }
+            else {
+                stakeholder.cardElement.el.style.display = "none";
+            }
+        });
     }
 }
 export class Stakeholder {
@@ -65,7 +99,7 @@ export class Stakeholder {
                         document.dispatchEvent(addTransactionEvent);
                         break;
                     case "view-transactions":
-                        // Handle view transactions action
+                        this.handleFilterTransactions();
                         break;
                 }
             });
@@ -86,6 +120,14 @@ export class Stakeholder {
             document.dispatchEvent(deleteEvent);
         }
     }
+    handleFilterTransactions() {
+        searchBar.value = this.name;
+        cleanSearch.classList.remove("hidden");
+        transactionList.filterByQuery(this.name);
+        transactionsContainer.classList.remove("hidden");
+        stakeholderContainer.classList.add("hidden");
+        setCurrentRoute("transactions");
+    }
 }
 class StakeholderCard {
     constructor(data) {
@@ -98,7 +140,7 @@ class StakeholderCard {
     render() {
         this.el = document.createElement("div");
         this.el.className =
-            "relative card card-xs bg-primary-content p-3 shadow-md flex justify-center items-center gap-2 max-w-30";
+            "relative card card-xs bg-base-300 p-3 shadow-md flex justify-center items-center gap-2 max-w-30 max-h-40";
         this.el.append(this.createToogle(), this.createDropdown(), this.createFigure(), this.createBody());
         this.updateDOM();
         return this.el;
@@ -125,15 +167,14 @@ class StakeholderCard {
         this.title.textContent = this.data.name;
         this.iconImg.src = this.data.iconUrl;
         this.iconImg.alt = `${this.data.name} icon`;
+        const color = this.data.role === "customer" ? "bg-green-200" : "bg-secondary-content";
+        this.el.classList.remove("bg-base-300");
+        this.el.classList.add(color);
         if (this.data.active) {
-            this.el.classList.remove("bg-base-300");
-            this.el.classList.add("bg-primary-content");
             this.el.classList.remove("opacity-50");
             this.el.classList.add("opacity-100");
         }
         else {
-            this.el.classList.remove("bg-primary-content");
-            this.el.classList.add("bg-base-300");
             this.el.classList.remove("opacity-100");
             this.el.classList.add("opacity-50");
         }
