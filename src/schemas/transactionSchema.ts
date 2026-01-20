@@ -15,6 +15,18 @@ export class TransactionList {
   table: HTMLTableElement = document.getElementById(
     "taskTable",
   ) as HTMLTableElement;
+  totalIncomeElement: HTMLTableCellElement = document.getElementById(
+    "totalIncome",
+  ) as HTMLTableCellElement;
+  totalExpenseElement: HTMLTableCellElement = document.getElementById(
+    "totalExpense",
+  ) as HTMLTableCellElement;
+  transactionCountElement: HTMLSpanElement = document.getElementById(
+    "transactionCount",
+  ) as HTMLSpanElement;
+  totalIncome: number = 0;
+  totalExpense: number = 0;
+  transactionCount: number = 0;
 
   addTransaction(transaction: TransactionType): void {
     const newTransaction = new Transaction(
@@ -27,6 +39,7 @@ export class TransactionList {
 
     this.transactions.push(newTransaction);
     this.appendTransaction(newTransaction);
+    this.updatedTotals(transaction.amount, transaction.type);
     feedbackAlert.feedbackSuccess("Transação adicionada com sucesso!");
   }
 
@@ -41,12 +54,15 @@ export class TransactionList {
       return;
     }
     const current = this.transactions[index];
+    this.updatedTotals(-current.amount, current.type);
     current.date = transaction.date;
     current.amount = transaction.amount;
     current.description = transaction.description;
     current.type = transaction.type;
     current.stakeholder = transaction.stakeholder;
     current.transactionRow.update(transaction);
+
+    this.updatedTotals(current.amount, current.type);
 
     feedbackAlert.feedbackSuccess("Transação atualizada com sucesso!");
   }
@@ -58,9 +74,37 @@ export class TransactionList {
       return;
     }
     const current = this.transactions[index];
+    this.transactions.splice(index, 1);
     this.table.tBodies[0].removeChild(current.transactionRow.tr);
     current.transactionRow.destroy();
+
+    this.updatedTotals(-current.amount, current.type);
+
     feedbackAlert.feedbackSuccess("Transação excluída com sucesso!");
+  }
+
+  updatedTotals(amount: number, type: "income" | "expense"): void {
+    this.totalIncome += type === "income" ? amount : 0;
+    this.totalExpense += type === "expense" ? amount : 0;
+
+    this.totalIncomeElement.textContent = this.totalIncome.toFixed(2);
+    this.totalExpenseElement.textContent = (-this.totalExpense).toFixed(2);
+
+    this.updatedCounts();
+  }
+
+  updatedCounts(): void {
+    this.transactionCount = this.transactions.length;
+    switch (this.transactionCount) {
+      case 0:
+        this.transactionCountElement.textContent = "Nenhuma transação";
+        break;
+      case 1:
+        this.transactionCountElement.textContent = "1 transação";
+        break;
+      default:
+        this.transactionCountElement.textContent = `${this.transactionCount} transações`;
+    }
   }
 }
 

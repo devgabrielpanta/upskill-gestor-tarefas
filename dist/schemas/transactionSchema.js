@@ -3,11 +3,18 @@ export class TransactionList {
     constructor() {
         this.transactions = [];
         this.table = document.getElementById("taskTable");
+        this.totalIncomeElement = document.getElementById("totalIncome");
+        this.totalExpenseElement = document.getElementById("totalExpense");
+        this.transactionCountElement = document.getElementById("transactionCount");
+        this.totalIncome = 0;
+        this.totalExpense = 0;
+        this.transactionCount = 0;
     }
     addTransaction(transaction) {
         const newTransaction = new Transaction(transaction.date, transaction.amount, transaction.description, transaction.type, transaction.stakeholder);
         this.transactions.push(newTransaction);
         this.appendTransaction(newTransaction);
+        this.updatedTotals(transaction.amount, transaction.type);
         feedbackAlert.feedbackSuccess("Transação adicionada com sucesso!");
     }
     appendTransaction(transaction) {
@@ -20,12 +27,14 @@ export class TransactionList {
             return;
         }
         const current = this.transactions[index];
+        this.updatedTotals(-current.amount, current.type);
         current.date = transaction.date;
         current.amount = transaction.amount;
         current.description = transaction.description;
         current.type = transaction.type;
         current.stakeholder = transaction.stakeholder;
         current.transactionRow.update(transaction);
+        this.updatedTotals(current.amount, current.type);
         feedbackAlert.feedbackSuccess("Transação atualizada com sucesso!");
     }
     deleteTransaction(transaction) {
@@ -35,9 +44,31 @@ export class TransactionList {
             return;
         }
         const current = this.transactions[index];
+        this.transactions.splice(index, 1);
         this.table.tBodies[0].removeChild(current.transactionRow.tr);
         current.transactionRow.destroy();
+        this.updatedTotals(-current.amount, current.type);
         feedbackAlert.feedbackSuccess("Transação excluída com sucesso!");
+    }
+    updatedTotals(amount, type) {
+        this.totalIncome += type === "income" ? amount : 0;
+        this.totalExpense += type === "expense" ? amount : 0;
+        this.totalIncomeElement.textContent = this.totalIncome.toFixed(2);
+        this.totalExpenseElement.textContent = (-this.totalExpense).toFixed(2);
+        this.updatedCounts();
+    }
+    updatedCounts() {
+        this.transactionCount = this.transactions.length;
+        switch (this.transactionCount) {
+            case 0:
+                this.transactionCountElement.textContent = "Nenhuma transação";
+                break;
+            case 1:
+                this.transactionCountElement.textContent = "1 transação";
+                break;
+            default:
+                this.transactionCountElement.textContent = `${this.transactionCount} transações`;
+        }
     }
 }
 export class Transaction {

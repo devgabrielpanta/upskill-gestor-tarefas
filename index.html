@@ -76,7 +76,7 @@
             class="bg-base-100 rounded-box p-6 h-full overflow-y-auto grid grid-cols-1"
           >
             <!-- Transactions -->
-            <div id="transactionsContainer" class="hidden">
+            <div id="transactionsContainer" class="">
               <table id="taskTable" class="table table-zebra">
                 <thead>
                   <tr>
@@ -95,12 +95,22 @@
                   </tr>
                 </thead>
                 <tbody></tbody>
+                <tfoot>
+                  <tr class="font-bold text-neutral">
+                    <th></th>
+                    <th id="transactionCount" class="text-left">
+                    </th>
+                    <th colspan="2" class="text-right">Total:</th>
+                    <th id="totalIncome" class="text-green-500"></th>
+                    <th id="totalExpense" class="text-red-500"></th>
+                  </tr>
+                </tfoot>
               </table>
             </div>
             <!-- Stakeholders -->
             <div
               id="stakeholderContainer"
-              class="flex flex-row justify-center items-center gap-4 w-full overflow-x-auto"
+              class="hidden flex flex-row justify-center items-center gap-4 w-full overflow-x-auto"
             ></div>
           </div>
         </main>
