@@ -114,12 +114,8 @@ if (searchBar) {
         else {
             cleanSearch.classList.add("hidden");
         }
-        if (currentRoute === "transactions") {
-            transactionList.filterByQuery(query);
-        }
-        else if (currentRoute === "stakeholders") {
-            stakeholderList.filterByQuery(query);
-        }
+        transactionList.filterByQuery(query);
+        stakeholderList.filterByQuery(query);
     });
 }
 if (cleanSearch) {

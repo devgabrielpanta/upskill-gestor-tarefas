@@ -1,4 +1,4 @@
-import { feedbackAlert, transactionsContainer, stakeholderContainer, transactionList, searchBar, cleanSearch, setCurrentRoute, } from "../main.js";
+import { feedbackAlert, transactionsContainer, stakeholderContainer, transactionList, searchBar, cleanSearch, setCurrentRoute, stakeholderList, } from "../main.js";
 export class StakeholderList {
     constructor() {
         this.stakeholders = [];
@@ -124,6 +124,7 @@ export class Stakeholder {
         searchBar.value = this.name;
         cleanSearch.classList.remove("hidden");
         transactionList.filterByQuery(this.name);
+        stakeholderList.filterByQuery(this.name);
         transactionsContainer.classList.remove("hidden");
         stakeholderContainer.classList.add("hidden");
         setCurrentRoute("transactions");

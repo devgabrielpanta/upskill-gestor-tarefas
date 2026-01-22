@@ -6,6 +6,7 @@ import {
   searchBar,
   cleanSearch,
   setCurrentRoute,
+  stakeholderList,
 } from "../main.js";
 
 export type StakeholderActionType =
@@ -184,6 +185,7 @@ export class Stakeholder implements StakeholderType {
     searchBar.value = this.name;
     cleanSearch.classList.remove("hidden");
     transactionList.filterByQuery(this.name);
+    stakeholderList.filterByQuery(this.name);
     transactionsContainer.classList.remove("hidden");
     stakeholderContainer.classList.add("hidden");
     setCurrentRoute("transactions");
